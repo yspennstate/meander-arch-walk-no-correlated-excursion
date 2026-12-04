@@ -2,6 +2,8 @@
 
 Yitzchak Shmalo, December 2026.
 
+DOI: https://doi.org/10.5281/zenodo.24844211
+
 The arches of a meander above and below the line form two noncrossing matchings, and their heights form a
 two-dimensional lattice walk. Gwynne, Holden and Sun conjectured that this walk, for a uniform meander, converges to the
 correlated Brownian excursion of the mating-of-trees theorem for the unit area quantum sphere, with correlation
