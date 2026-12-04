@@ -1,0 +1,922 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\Pp}{\mathbb P}
+\setlength{\emergencystretch}{2.5em}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\eqd}{\overset{d}{=}}
+\newcommand{\Exc}{\mathsf E}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\begin{document}
+
+\title[The meander arch walk and quadrant Brownian excursions]{The arch walk of a uniform meander does not
+converge to a quadrant Brownian excursion with nonzero correlation}
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering,
+The Hebrew University of Jerusalem, Jerusalem, Israel}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+\date{December 2026}
+\subjclass[2020]{60J65, 60C05, 60F17, 05A19}
+\keywords{meanders, arch systems, mating of trees, Brownian cone excursion, scaling limit, re-rooting}
+
+\begin{abstract}
+The arches of a meander above and below the line form two noncrossing matchings, and their heights form a
+two-dimensional lattice walk. Gwynne, Holden and Sun conjectured that this walk, for a uniform meander, converges to the
+correlated Brownian excursion of the mating-of-trees theorem for the unit area quantum sphere, with correlation
+$-\cos(\pi\gamma^2/4)$ and $\gamma^2=(17-\sqrt{145})/3$. In an update they state that they now expect a different
+limit. We prove that this excursion is not a subsequential scaling limit of the walk under any deterministic
+normalization of the two coordinates. More generally, no unit-duration Brownian excursion in the quadrant with nonzero
+correlation is such a limit. The proof compares two one-time laws. Moving the starting crossing of a meander forward by $i$ crossings preserves
+the uniform law, and the height at position $j-i$ of the new meander is $H(i)+H(j)-2\min_{[i,j]}H$. If a limit $X$ of
+excursion type existed, this would give $X(t)\overset{d}{=}X(r)+X(r+t)-2\min_{[r,r+t]}X$; since a Brownian excursion has
+Brownian increments at an interior time $r$, the right side divided by $\sqrt t$ converges, as $t\downarrow0$, to the
+time-one law of a three-dimensional Bessel process. The left side divided by $\sqrt t$ converges to an explicit law,
+which we compute, and the two limits differ unless the correlation is zero.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+A meander of order $n$ is a simple closed curve in the plane that crosses a fixed straight line $2n$ times, taken up to
+topological equivalence. Let $M_n$ be the number of meanders of order $n$. Di Francesco, Golinelli and Guitter put the
+meander problem into the framework of matter of central charge $c=-4$ coupled to quantum gravity, and on this basis it
+is conjectured that $M_n\asymp n^{-\alpha}\mathcal R^{2n}$ with $\alpha=(29+\sqrt{145})/12$ and a constant
+$\mathcal R>0$~\cite{DFGG00}; see~\cite[Section~6, p.~55]{GHS}.
+
+The parts of the curve above the line form a family of nested arches, and so do the parts below it. Gwynne, Holden and
+Sun note that these two ``rainbow patterns'' give a two-dimensional lattice walk $Z$, and they pose the following
+problem~\cite[Section~6, Problem~6.3, p.~55]{GHS}:
+\begin{quote}
+\emph{Prove that the lattice walk $Z$ in the meander problem converges to a 2D Brownian motion such that the
+correlation between the two coordinates is $-\cos(\pi\gamma^2/4)$,}
+\end{quote}
+where $\gamma=\sqrt{17/3-\sqrt{145}/3}$. Their footnote~14 makes the limit precise: ``the scaling limit should be the
+correlated 2D Brownian excursion appearing in the sphere version of the mating-of-tree theorem [MS19, Theorem~1.1]''.
+This is the excursion of Miller and Sheffield~\cite[Theorem~1.1 and Section~3]{MS19}. In an update to the problem the
+authors write that, as explained by Borga, Gwynne and Sun~\cite{BGS}, they expect, ``contrary to the above
+conjecture'', that the scaling limit of a uniform meander is Liouville quantum gravity (LQG) with $c=-4$ decorated by
+two independent Schramm--Loewner evolution (SLE$_8$) curves~\cite[pp.~55--56]{GHS}. This prediction is
+Conjecture~1.4 of~\cite{BGS}.
+
+Borga, Gwynne and Sun describe a re-rooting bijection of meanders that makes the $k$-th crossing the first one, so the
+uniform law is invariant under it~\cite[Section~1.5.3]{BGS}. They prove that the permutons (random probability measures on $[0,1]^2$ with uniform marginals) built from two
+independent SLE$_8$ curves on a $\gamma$-LQG sphere have the corresponding re-rooting invariance for every
+$\gamma\in(0,2)$~\cite[Theorem~1.22]{BGS}; for $\gamma^2=(17-\sqrt{145})/3$ this permuton is the meandric
+permuton~\cite[Definition~1.7]{BGS}. They also state that Borga and Gwynne~\cite[Corollary~1.6]{BG24} show that
+this invariance fails when $\kappa_1\ne8$ or $\kappa_2\ne8$, where $\kappa_1,\kappa_2$ are the parameters of the two
+SLE curves, and that this suggests that the scaling limit of a uniform meandric permutation is not one of these
+permutons in that case~\cite[Section~1.5.3]{BGS}. The source of the invariance is that whole-plane space-filling
+SLE$_\kappa$ is re-rooting invariant if and only if $\kappa=8$~\cite[Proposition~5.2]{BGS}. So re-rooting invariance
+already serves as evidence against possible limits of meandric permutations. We use the same mechanism for the walk of
+Problem~6.3.
+
+In the matched mating-of-trees setting, where $\gamma=\sqrt{16/\kappa}$ (the update
+of~\cite[p.~56]{GHS} notes that for the meander, where $\kappa=8$, $\gamma$ is not equal to $\sqrt{16/\kappa}$, so the
+meander lies outside this setting), the correlation $-\cos(\pi\gamma^2/4)=-\cos(4\pi/\kappa)$ vanishes exactly when $\kappa=8$. Our
+dichotomy, in which every nonzero correlation is excluded and the correlation zero passes the test
+(Remark~\ref{rem:rhozero}), is thus a walk-level analogue of~\cite[Proposition~5.2]{BGS} and~\cite[Corollary~1.6]{BG24}.
+What is new is that the obstruction is proved for the Brownian encoding of the arch walk, which is the object of
+Problem~6.3, rather than for permutons. It already excludes each single coordinate of the walk as a limit, which is a
+statement about the walk itself and not about the joint re-rooting of a curve and a surface.
+
+\subsection*{The walk and the excursion}
+We encode a meander of order $n$ as follows (Section~\ref{sec:cut} gives the details). Label the crossings
+$1,\dots,2n$ from left to right. The arches above the line form a noncrossing perfect matching $\mu^+$ of
+$\{1,\dots,2n\}$, and the arches below form another, $\mu^-$. For $0\le k\le2n$ let $H^\pm(k)$ be the number of arches
+of $\mu^\pm$ with one endpoint in $\{1,\dots,k\}$ and the other in $\{k+1,\dots,2n\}$. Gwynne, Holden and Sun describe $Z$ in words, as the walk given by
+the two rainbow patterns, which are ``similar to the one on the top right of Figure~12''~\cite[p.~55]{GHS}. In the arc
+diagram of their Figure~12 (the panel labelled ``Bottom left'' in its caption) the arcs above and below the real line come from the two coordinates of the walk, indexed by
+position along the line~\cite[Figure~12, p.~45]{GHS}. Accordingly we take $Z$ to be the walk $k\mapsto(H^+(k),H^-(k))$
+of the two arch heights in crossing order; the theorem below concerns these coordinates, scaled separately. For a uniform meander of order $n$ let $X^+_n$ and $X^-_n$ be
+the functions on $[0,1]$ that equal $H^+(k)$ and $H^-(k)$ at $s=k/(2n)$ and are linear in between.
+
+Fix $\rho\in(-1,1)$. Let $\Exc_\rho$ be the law of the continuous process $(X,Y)$ on $[0,1]$, started and ended at the
+origin, characterized by Miller and Sheffield~\cite[Theorem~3.1]{MS19} with endpoint $(x_1,y_1)=(0,0)$: it is a
+two-dimensional Brownian motion with $\operatorname{var}X_t=\operatorname{var}Y_t=t$ and $\operatorname{cov}(X_t,Y_t)=\rho t$,
+conditioned to return to the origin at time $1$ and to stay in the quadrant (Definition~\ref{def:exc} states the
+conditions). We call it the \emph{correlated Brownian excursion} with correlation $\rho$. For
+$\rho=-\cos(\pi\gamma^2/4)$ with $\gamma\in(0,2)$ it is, up to a deterministic constant factor in both coordinates, the
+process in~\cite[Theorem~1.1]{MS19}, and every $\rho\in(-1,1)$ arises in this way (Remark~\ref{rem:range}).
+
+\begin{theorem}\label{thm:main}
+Let $\rho\in(-1,1)$ with $\rho\ne0$, and let $(X,Y)$ have law $\Exc_\rho$. There is no sequence $n_k\to\infty$ with
+deterministic constants $a_k,b_k>0$ such that $(a_kX^+_{n_k},b_kX^-_{n_k})$ converges in law to $(X,Y)$ in
+$C([0,1],\mathbb R^2)$ with the uniform topology. More strongly, there is no sequence $n_k\to\infty$ with deterministic
+$a_k>0$ such that $a_kX^+_{n_k}$ converges in law to $X$ in $C([0,1])$, and the same holds with $X^-_{n_k}$ and $Y$.
+\end{theorem}
+
+Because the constants are arbitrary, the theorem also excludes $(\sigma_1X,\sigma_2Y)$ for any $\sigma_1,\sigma_2>0$ as
+a subsequential limit, that is, any nondegenerate scaling of the excursion.
+
+\begin{corollary}\label{cor:ghs}
+Let $\gamma^2=(17-\sqrt{145})/3\approx1.6528$ and $\rho_*=-\cos(\pi\gamma^2/4)\approx-0.2693$. Then $-1<\rho_*<0$.
+Hence the excursion of footnote~14 of~\cite[Problem~6.3]{GHS} is not the scaling limit of the walk $Z$, along any
+subsequence and under any deterministic normalization of its two coordinates.
+\end{corollary}
+
+The update of~\cite[pp.~55--56]{GHS} expects, ``contrary to the above conjecture'', a different scaling limit for a
+uniform meander, namely LQG with $c=-4$ decorated by two independent SLE$_8$ curves. Corollary~\ref{cor:ghs} confirms
+the part of this expectation that departs from the conjecture, for the walk of Problem~6.3 in the coordinates
+$(H^+,H^-)$ fixed above: the excursion of footnote~14 is not a limit of the walk. It is consistent with the LQG
+prediction of the update but does not test it.
+
+\begin{remark}[Scope]\label{rem:scope}
+(a) The theorem concerns subsequential limits in law in $C[0,1]$, with time measured by the crossing index and with
+deterministic scalings of the two coordinates. It does not say whether the walk has a scaling limit, and it says
+nothing about the limit predicted in~\cite[Conjecture~1.4]{BGS}.
+
+(b) The case $\rho=0$ is not excluded. The test used in the proof is passed when $\rho=0$
+(Remark~\ref{rem:rhozero}).
+
+(c) The theorem does not bear on the exponent $\alpha$ of~\cite{DFGG00}.
+
+(d) The proof uses only that the law of the meander is invariant under moving the starting crossing. It applies to any
+random pair of noncrossing perfect matchings whose law has this property (Remark~\ref{rem:general}).
+\end{remark}
+
+\subsection*{Idea of the proof}
+Moving the starting crossing of a meander forward by $i$ crossings is a bijection of the set of meanders of order $n$
+(Lemma~\ref{lem:rotation}). It turns the height $H(j-i)$ of the new meander into $H(i)+H(j)-2\min_{i\le k\le j}H(k)$,
+because arches open and close in last-in, first-out order (Lemma~\ref{lem:cut}). In a subsequential limit $X$ this
+gives, for $0<r<1$ and $0<t<1-r$,
+\[
+X(t)\eqd X(r)+X(r+t)-2\min_{r\le v\le r+t}X(v)
+\]
+(Proposition~\ref{prop:limit}). Now let $t\downarrow0$ and divide by $\sqrt t$. On the right the excursion is at an
+interior point, and its increments look like a standard Brownian motion $\beta$ (Lemma~\ref{lem:tangent}), so the right
+side tends to $\beta(1)-2\min_{[0,1]}\beta$, which is a three-dimensional Bessel variable at time one by Pitman's
+theorem~\cite[Theorem~1.3]{Pit}. On the left the excursion leaves the vertex of a wedge. After a linear change of
+coordinates the quadrant becomes a wedge of opening $\theta=\arccos(-\rho)$, and the position at time $t$, divided by
+$\sqrt{t(1-t)}$, has polar density proportional to $R^{2p+1}e^{-R^2/2}\sin^2(p\varphi)$ with $p=\pi/\theta$
+(Corollary~\ref{cor:onetime}). We prove this from an explicit space-time harmonic function of the killed Brownian motion
+and the uniqueness part of~\cite[Theorem~3.1]{MS19}. When $\rho<0$ the wedge is acute and the left side has a lighter
+Gaussian tail than the Bessel variable. When $\rho>0$ the wedge is obtuse and the left side has a heavier polynomial
+prefactor. Either way the two laws differ (Proposition~\ref{prop:compare}).
+
+Section~\ref{sec:cut} treats meanders and the cut identity. Section~\ref{sec:exc} treats the excursion.
+Section~\ref{sec:proof} proves Theorem~\ref{thm:main}. The symbols are listed in Appendix~\ref{app:symbols}.
+
+\section{Meanders and moving the cut}\label{sec:cut}
+
+Let $n\ge1$ and $[2n]=\{1,\dots,2n\}$. A \emph{perfect matching} $\mu$ of $[2n]$ is a partition of $[2n]$ into
+two-element blocks, called \emph{arches}; we write an arch as $\{a,b\}$ with $a<b$. The matching is
+\emph{noncrossing} if there are no two arches $\{a,c\}$ and $\{b,d\}$ with $a<b<c<d$. A \emph{meander of order $n$} is an
+ordered pair $\mathfrak m=(\mu^+,\mu^-)$ of noncrossing perfect matchings of $[2n]$ such that the multigraph
+$G(\mathfrak m)$ with vertex set $[2n]$, whose edges are the arches of $\mu^+$ and of $\mu^-$, is connected. (An arch
+common to both matchings gives two parallel edges.) Every vertex of $G(\mathfrak m)$ has degree $2$, so
+$G(\mathfrak m)$ is connected exactly when it is a single cycle. If the crossings of a closed curve with the line are
+labelled $1,\dots,2n$ from left to right, the arches above the line form $\mu^+$, the arches below form $\mu^-$, and the
+curve is the cycle $G(\mathfrak m)$; this is the encoding behind the two rainbow patterns of~\cite[p.~55]{GHS}. Let
+$\mathcal M_n$ be the set of meanders of order $n$, and let a uniform meander be a uniformly chosen element of
+$\mathcal M_n$.
+
+For a perfect matching $\mu$ and $k\in\{0,\dots,2n\}$ let
+\[
+O_\mu(k)=\{\{a,b\}\in\mu:\ a\le k<b\},\qquad H_\mu(k)=|O_\mu(k)| .
+\]
+So $O_\mu(k)$ is the set of arches open at the cut between $k$ and $k+1$, and an arch lies in $O_\mu(k)$ exactly when
+it has one endpoint in $\{1,\dots,k\}$ and the other outside. We have $H_\mu(0)=H_\mu(2n)=0$ and
+$|H_\mu(k+1)-H_\mu(k)|=1$, since $k+1$ is an endpoint of exactly one arch, which opens or closes there. For a meander
+$\mathfrak m=(\mu^+,\mu^-)$ we write $H^\pm=H_{\mu^\pm}$.
+
+For $f:\{0,\dots,2n\}\to\mathbb R$ let $\bar f:[0,1]\to\mathbb R$ be the function with $\bar f(k/2n)=f(k)$ that is linear on
+each interval $[k/2n,(k+1)/2n]$. For a uniform meander of order $n$, $X^\pm_n=\overline{H^\pm}$. For a continuous
+$f:[0,1]\to\mathbb R$ and $0\le u\le v\le1$ put
+\begin{equation}\label{eq:F}
+F_{u,v}(f)=f(u)+f(v)-2\min_{u\le w\le v}f(w).
+\end{equation}
+The minimum of $\bar f$ over an interval with grid endpoints $k/2n$, $l/2n$ is attained at a grid point, so
+$F_{k/2n,\,l/2n}(\bar f)=f(k)+f(l)-2\min_{k\le m\le l}f(m)$.
+
+\subsection{Moving the starting crossing}
+For $i\in\{0,\dots,2n-1\}$ let $\varrho_i:[2n]\to[2n]$ be the cyclic shift $\varrho_i(m)\equiv m-i\pmod{2n}$. For a
+perfect matching $\mu$ let $\mu^{(i)}=\{\{\varrho_i(a),\varrho_i(b)\}:\{a,b\}\in\mu\}$, and for a meander
+$\mathfrak m=(\mu^+,\mu^-)$ let $\mathfrak m^{(i)}=(\mu^{+(i)},\mu^{-(i)})$. In the picture, $\mathfrak m^{(i)}$ is the
+meander read from the crossing $i+1$ onwards, the crossings $1,\dots,i$ being moved to the end; like the re-rooting
+of~\cite[Section~1.5.3]{BGS} it makes a given crossing the first one.
+
+\begin{lemma}\label{lem:rotation}
+For every $i\in\{0,\dots,2n-1\}$ the map $\mathfrak m\mapsto\mathfrak m^{(i)}$ is a bijection of $\mathcal M_n$. If
+$\mathfrak m$ is a uniform meander of order $n$, so is $\mathfrak m^{(i)}$.
+\end{lemma}
+
+\begin{proof}
+Let $\mu$ be a perfect matching. Two disjoint arches $\{x,z\}$ and $\{y,w\}$ with $x<z$ violate the noncrossing
+condition exactly when one of $y,w$ lies strictly between $x$ and $z$ and the other does not. Place $1,\dots,2n$ in
+cyclic order on a circle. The points strictly between $x$ and $z$ form one of the two open arcs of the circle with
+endpoints $x,z$; the points outside $[x,z]$ form the other. So the condition says that $y$ and $w$ lie on different
+arcs, a property of the cyclic order only. The shift $\varrho_i$ preserves the cyclic order, and it maps the two arcs
+determined by $x,z$ onto the two arcs determined by $\varrho_i(x),\varrho_i(z)$. Hence $\mu^{(i)}$ is noncrossing if and
+only if $\mu$ is.
+
+The map $\varrho_i$ is a bijection of the vertex set that maps the arches of $\mu^\pm$ onto the arches of
+$\mu^{\pm(i)}$, so it is an isomorphism of multigraphs from $G(\mathfrak m)$ to $G(\mathfrak m^{(i)})$. Hence
+$\mathfrak m^{(i)}$ is connected if and only if $\mathfrak m$ is. So $\mathfrak m\mapsto\mathfrak m^{(i)}$ maps
+$\mathcal M_n$ into itself. Its inverse is the same construction with $\varrho_i^{-1}$, which is again a cyclic shift.
+A bijection of a finite set preserves the uniform law.
+\end{proof}
+
+\subsection{The height after the move}
+
+\begin{lemma}\label{lem:cut}
+Let $\mu$ be a noncrossing perfect matching of $[2n]$ and $0\le i\le j\le2n$. The number of arches of $\mu$ with exactly
+one endpoint in $\{i+1,\dots,j\}$ equals
+\[
+H_\mu(i)+H_\mu(j)-2\min_{i\le k\le j}H_\mu(k).
+\]
+In particular, if $i\le2n-1$ and $0\le m\le2n-i$, then $H_{\mu^{(i)}}(m)=H_\mu(i)+H_\mu(i+m)-2\min_{i\le k\le
+i+m}H_\mu(k)$.
+\end{lemma}
+
+\begin{proof}
+Write $O=O_\mu$ and $H=H_\mu$. Let $\{a,b\}$ be an arch, $a<b$. We check the cases.
+If $a\le i<b\le j$, the arch has one endpoint in $\{i+1,\dots,j\}$; it lies in $O(i)$ and not in $O(j)$.
+If $i<a\le j<b$, it has one endpoint in the block; it lies in $O(j)$ and not in $O(i)$.
+If $a\le i$ and $b>j$, it has no endpoint in the block and lies in both sets.
+If $i<a<b\le j$, it has two endpoints in the block and lies in neither set.
+If $b\le i$ or $a>j$, it has no endpoint in the block and lies in neither set.
+So the arches with exactly one endpoint in the block form the symmetric difference of $O(i)$ and $O(j)$, and their
+number is $H(i)+H(j)-2|O(i)\cap O(j)|$. It remains to show
+\begin{equation}\label{eq:stack}
+|O(i)\cap O(j)|=\min_{i\le k\le j}H(k).
+\end{equation}
+
+An arch in $O(i)\cap O(j)$ has $a\le i$ and $b>j$, so it lies in $O(k)$ for every $k\in[i,j]$. This gives $\le$
+in~\eqref{eq:stack}.
+
+For the other inequality we first show: if $\{a,b\}\in\mu$ with $a<b$ and $a\le k<b$, then
+\begin{equation}\label{eq:lifo}
+H(k)\ge H(a-1)+1\qquad\text{and}\qquad H(k)\ge H(b)+1 .
+\end{equation}
+Let $\{c,d\}\in O(a-1)$, $c<d$, so $c\le a-1<d$. Then $d\ne a$ and $d\ne b$, since $a$ and $b$ are matched to each
+other. If $a<d<b$, the arches $\{c,d\}$ and $\{a,b\}$ satisfy $c<a<d<b$ and cross. Hence $d>b>k$, and $\{c,d\}\in O(k)$.
+So $O(a-1)\subseteq O(k)$. Also $\{a,b\}\in O(k)\setminus O(a-1)$, which gives the first inequality. Next let
+$\{c,d\}\in O(b)$, $c<d$, so $c\le b<d$. Then $c\ne b$ (the partner of $b$ is $a<b$) and $c\ne a$. If $a<c<b$, then
+$a<c<b<d$ and the arches cross. Hence $c<a\le k$ and $d>b>k$, so $\{c,d\}\in O(k)$. So $O(b)\subseteq O(k)$, and
+$\{a,b\}\in O(k)\setminus O(b)$ gives the second inequality.
+
+Now let $k^*\in[i,j]$ be a point where $H$ attains its minimum over $[i,j]$, and let $\{a,b\}\in O(k^*)$. If $a>i$,
+then $a-1\in[i,k^*-1]$ and~\eqref{eq:lifo} gives $H(a-1)\le H(k^*)-1$, contradicting minimality. If $b\le j$, then
+$b\in[k^*+1,j]$ and~\eqref{eq:lifo} gives $H(b)\le H(k^*)-1$, again a contradiction. So $a\le i$ and $b>j$, that is,
+$O(k^*)\subseteq O(i)\cap O(j)$. This gives $\ge$ in~\eqref{eq:stack}.
+
+For the last statement, $\varrho_i^{-1}(\{1,\dots,m\})=\{i+1,\dots,i+m\}$ because $i+m\le2n$. An arch of $\mu^{(i)}$ lies
+in $O_{\mu^{(i)}}(m)$ exactly when it has exactly one endpoint in $\{1,\dots,m\}$, that is, when the corresponding arch
+of $\mu$ has exactly one endpoint in $\{i+1,\dots,i+m\}$. Apply the first part with $j=i+m$.
+\end{proof}
+
+\subsection{The identity in the limit}
+
+\begin{proposition}\label{prop:limit}
+Let $n_k\to\infty$ and $a_k>0$ be deterministic, and suppose that $a_kX^+_{n_k}$ converges in law in $C([0,1])$ to a
+random continuous function $X$. Then for every $r\in(0,1)$ and $t\in(0,1-r)$,
+\begin{equation}\label{eq:limit}
+X(t)\eqd F_{r,r+t}(X)=X(r)+X(r+t)-2\min_{r\le v\le r+t}X(v).
+\end{equation}
+The same holds for $X^-_{n_k}$.
+\end{proposition}
+
+\begin{proof}
+Write $N=n_k$. Let $i_k=\lfloor2Nr\rfloor$, $j_k=\lfloor2N(r+t)\rfloor$ and $m_k=j_k-i_k$. For large $k$ we have
+$0\le i_k\le2N-1$ and $i_k+m_k=j_k\le2N$. Put $u_k=i_k/2N$, $v_k=j_k/2N$ and $s_k=m_k/2N$; then $u_k\to r$,
+$v_k\to r+t$ and $s_k\to t$.
+
+Let $\mathfrak m$ be a uniform meander of order $N$ and $\mathfrak m'=\mathfrak m^{(i_k)}$. By
+Lemma~\ref{lem:rotation}, $\mathfrak m'$ is a uniform meander, so the processes $a_k\overline{H_{\mu'^+}}$ and
+$a_k\overline{H_{\mu^+}}$ have the same law, where $\mu'^+$ is the upper matching of $\mathfrak m'$. By
+Lemma~\ref{lem:cut} and the remark after~\eqref{eq:F},
+\[
+a_k\overline{H_{\mu'^+}}(s_k)=a_k\bigl(H_{\mu^+}(i_k)+H_{\mu^+}(j_k)-2\min_{i_k\le l\le j_k}H_{\mu^+}(l)\bigr)
+=F_{u_k,v_k}\bigl(a_k\overline{H_{\mu^+}}\bigr).
+\]
+Hence, with $\xi_k=a_kX^+_N$,
+\begin{equation}\label{eq:finite}
+\xi_k(s_k)\eqd F_{u_k,v_k}(\xi_k)\qquad\text{for all large }k.
+\end{equation}
+
+The space $C([0,1])$ is separable, so by the Skorokhod representation theorem there are random continuous functions
+$\zeta_k\eqd\xi_k$ and $\zeta\eqd X$ on one probability space with $\|\zeta_k-\zeta\|_\infty\to0$ almost surely.
+By~\eqref{eq:finite}, $\zeta_k(s_k)\eqd F_{u_k,v_k}(\zeta_k)$. Let $f_k\to f$ uniformly with $f$ continuous. Then
+$|f_k(s_k)-f(t)|\le\|f_k-f\|_\infty+|f(s_k)-f(t)|\to0$. Also
+\[
+\Bigl|\min_{[u_k,v_k]}f_k-\min_{[r,r+t]}f\Bigr|\le\|f_k-f\|_\infty+\Bigl|\min_{[u_k,v_k]}f-\min_{[r,r+t]}f\Bigr|\to0,
+\]
+because $f$ is uniformly continuous and the endpoints converge; with the same bound for the evaluations this gives
+$F_{u_k,v_k}(f_k)\to F_{r,r+t}(f)$. Hence $\zeta_k(s_k)\to\zeta(t)$ and $F_{u_k,v_k}(\zeta_k)\to F_{r,r+t}(\zeta)$
+almost surely. Almost sure convergence implies convergence in law, and the laws on the two sides agree for each $k$,
+so $\zeta(t)\eqd F_{r,r+t}(\zeta)$, which is~\eqref{eq:limit}. The lower matching is treated in the same way, since
+$\mathfrak m\mapsto\mathfrak m^{(i)}$ acts on both matchings.
+\end{proof}
+
+\begin{remark}\label{rem:general}
+The proof of Proposition~\ref{prop:limit} uses only that the law of $\mathfrak m$ is invariant under
+$\mathfrak m\mapsto\mathfrak m^{(i)}$ for all $i$. Lemma~\ref{lem:cut} does not use connectivity. So
+Proposition~\ref{prop:limit}, and with it Theorem~\ref{thm:main}, hold for any random pair of noncrossing perfect
+matchings of $[2n]$ whose law is invariant under all cyclic shifts.
+\end{remark}
+
+\section{The correlated Brownian excursion}\label{sec:exc}
+
+\subsection{Definition and change of coordinates}
+
+\begin{definition}\label{def:exc}
+Fix $\rho\in(-1,1)$. By~\cite[Theorem~3.1]{MS19}, with $(x_1,y_1)=(0,0)$, there is a unique law $\Exc_\rho$ on pairs
+$(X,Y)$ of continuous processes on $[0,1]$ with $X_0=Y_0=X_1=Y_1=0$ such that:
+\begin{enumerate}
+\item[(i)] $\Pp[X_t>0,\ Y_t>0]=1$ for every $t\in(0,1)$;
+\item[(ii)] for all $0<s<t<1$, the conditional law of $(X,Y)|_{[s,t]}$ given $(X,Y)|_{[0,s]}$ and $(X,Y)|_{[t,1]}$ is
+the law of a two-dimensional Brownian motion $(A,B)$ on $[s,t]$ with $\operatorname{var}A_u=\operatorname{var}B_u=u-s$
+and $\operatorname{cov}(A_u,B_u)=\rho(u-s)$, conditioned on $A_u,B_u\ge0$ for all $u\in[s,t]$ and on
+$(A_s,B_s)=(X_s,Y_s)$, $(A_t,B_t)=(X_t,Y_t)$.
+\end{enumerate}
+\end{definition}
+
+\begin{remark}\label{rem:range}
+Miller and Sheffield state Theorem~3.1 of~\cite{MS19} for every $\rho\in(-1,1)$ and every endpoint
+$(x_1,y_1)\in\mathbb R_+^2$. Their Section~3 opens by announcing a rigorous construction of the ``correlated Brownian
+loop'' described before their Theorem~1.1, given at the same time as the cone excursions with a prescribed terminal
+displacement. Their Proposition~3.5 states that cone excursions of length $1$ and terminal displacement $\delta$
+converge as $\delta\to0$ ``to the law constructed in Theorem~3.1'', and its proof ends by noting that the limiting
+process ``clearly satisfies the hypotheses of Theorem~3.1''. So Miller and Sheffield apply Theorem~3.1, including its
+uniqueness, to the loop, that is, to the endpoint $(x_1,y_1)=(0,0)$; we read their theorem in the same way. In the description of the loop before their Theorem~1.1, $(X,Y)$ has the covariance of their
+display~(1.5), $\operatorname{cov}(X_t,Y_t)=-\cos(\pi\gamma^2/4)|t|$. The display~(1.5) itself is stated for
+$\gamma\in[\sqrt2,2)$, where this correlation is $\ge0$, but the paragraph after it says that the same covariance holds
+for all $\gamma\in(0,2)$, and their Theorem~1.1 is stated for $\gamma\in(0,2)$. As $\gamma$ runs over $(0,2)$,
+$\pi\gamma^2/4$ runs over $(0,\pi)$ and $-\cos(\pi\gamma^2/4)$ runs over all of $(-1,1)$; it is negative exactly when
+$\gamma<\sqrt2$. The meander value $\gamma^2=(17-\sqrt{145})/3$ is below $2$, so it lies in the negative range. We
+define $\Exc_\rho$ through Theorem~3.1 so that every $\rho\in(-1,1)$ is covered. Finally, (1.5) is stated ``up to a
+linear reparameterization of time''. A linear change of time of a Brownian motion equals, in law, a multiplication of
+both coordinates by one deterministic constant, and conditioning on the quadrant is invariant under such a
+multiplication. So the process of~\cite[Theorem~1.1]{MS19}, which is the excursion of footnote~14 of~\cite{GHS}, has law
+$c\,\Exc_\rho$ for some constant $c>0$, meaning the law of $(cX,cY)$ for $(X,Y)\sim\Exc_\rho$. Theorem~\ref{thm:main}
+covers every such law, since its normalizations $a_k,b_k$ are arbitrary.
+\end{remark}
+
+Miller and Sheffield build $\Exc_\rho$ from Brownian motion conditioned to stay in the quadrant, a process constructed
+by Shimura~\cite{Shi85} (cited in~\cite[Section~3]{MS19}), and they refer to~\cite{Shi85} for an explicit formula for
+its transition density. We do not use that formula. We compute the one-time law of $\Exc_\rho$ directly
+(Corollary~\ref{cor:onetime}), using only the uniqueness part of~\cite[Theorem~3.1]{MS19}.
+
+\smallskip
+\emph{Whitening.} Put
+\[
+\theta=\arccos(-\rho)\in(0,\pi),\qquad p=\pi/\theta\in(1,\infty),
+\]
+so that $\rho=-\cos\theta$. Let $a=(0,1)$ and $b=(\sin\theta,-\cos\theta)$; these are unit vectors with $\langle
+a,b\rangle=-\cos\theta=\rho$. Let $L:\mathbb R^2\to\mathbb R^2$, $L(w)=(\langle a,w\rangle,\langle b,w\rangle)$. Since
+$|\rho|<1$, the vectors $a,b$ are linearly independent and $L$ is invertible. Let
+\[
+D=\{(R\cos\varphi,R\sin\varphi):\ R>0,\ 0<\varphi<\theta\}
+\]
+be the open wedge of opening $\theta$, with vertex $0$ and polar coordinates $(R,\varphi)$. For $w=(R\cos\varphi,R\sin
+\varphi)$ we have $\langle a,w\rangle=R\sin\varphi$ and $\langle b,w\rangle=R\sin(\theta-\varphi)$. For
+$\varphi\in(-\pi,\pi]$, $R\sin\varphi>0$ exactly when $\varphi\in(0,\pi)$, and then $R\sin(\theta-\varphi)>0$ exactly
+when $\varphi<\theta$, because $\theta-\varphi\in(\theta-\pi,\theta)\subset(-\pi,\pi)$. So $L$ maps $D$ onto the open
+quadrant $(0,\infty)^2$, the closure $\bar D$ onto $[0,\infty)^2$, and $\partial D$ onto the boundary of the quadrant.
+If $B$ is a standard planar Brownian motion, $LB$ is a Brownian motion with $\operatorname{var}=t$ in each coordinate and
+covariance $\langle a,b\rangle t=\rho t$. Miller and Sheffield use a linear map of this kind, for every $\rho\in(-1,1)$, in the proof
+of~\cite[Proposition~3.6]{MS19}: it sends the correlated Brownian motion to a standard one and the quadrant to a wedge of
+opening $\arccos(-\rho)$, whose exponent $\pi/\theta$ is larger than $1$. Da~Silva, Powell and Watson use a map of the
+same kind (a shear, for $\theta\in(\pi/2,\pi)$, that is $\rho>0$)~\cite[(1.1)--(1.2) and Remark~3.1]{DPW}. The function
+\[
+h(w)=R^p\sin(p\varphi)\qquad(w\in\bar D)
+\]
+is positive in $D$, since $0<p\varphi<\pi$ there, and vanishes on $\partial D$. It is the positive harmonic function of
+Brownian motion killed on leaving the cone $D$, homogeneous of degree $p$~\cite[Section~1.2, (1)--(3)]{DZ} (in dimension $2$ the first
+eigenfunction there is a multiple of $\sin(p\varphi)$, with eigenvalue $p^2$). We prove the properties we need in
+Lemma~\ref{lem:kernel}.
+
+\subsection{Killed Brownian motion}
+For $u>0$ and $z,w\in\mathbb R^2$ let $p_u(z,w)=(2\pi u)^{-1}\exp(-|z-w|^2/2u)$, and let $\Pi^u_{z,w}$ be the law of the
+standard planar Brownian bridge from $z$ to $w$ of duration $u$, a probability measure on $C([0,u],\mathbb R^2)$. Let
+$A^u=\{f:\ f(v)\in D\text{ for all }v\in[0,u]\}$. For $z,w\in D$ put
+\[
+p^D_u(z,w)=p_u(z,w)\,\Pi^u_{z,w}(A^u).
+\]
+Under $\Pp_z$ let $B$ be a standard planar Brownian motion started at $z$, and let $\tau=\inf\{v\ge0:B_v\notin D\}$.
+We use the following standard facts, which follow from the Markov property of Brownian motion, from the fact that the
+bridges $\Pi^u_{z,w}$, $w\in\mathbb R^2$, form a regular version of the conditional law of $B|_{[0,u]}$ given $B_u=w$,
+and from the invariance of the bridge under time reversal.
+\begin{enumerate}
+\item[(F1)] For $z\in D$, $0=u_0<u_1<\dots<u_k$ and bounded Borel $f_1,\dots,f_k$,
+$\Ee_z\bigl[\prod_if_i(B_{u_i});\ \tau>u_k\bigr]=\int_{D^k}\prod_{i=1}^kp^D_{u_i-u_{i-1}}(w_{i-1},w_i)f_i(w_i)\,dw_1\cdots
+dw_k$, with $w_0=z$.
+\item[(F2)] $p^D_u(z,w)=p^D_u(w,z)$.
+\item[(F3)] For $z,w\in D$ with $p^D_u(z,w)>0$ and $0<u_1<\dots<u_k<u$, under $\Pi^u_{z,w}(\,\cdot\mid A^u)$ the vector
+$(f(u_1),\dots,f(u_k))$ has density
+$\prod_{i=1}^{k+1}p^D_{u_i-u_{i-1}}(w_{i-1},w_i)\big/p^D_u(z,w)$ on $D^k$, where $u_0=0$, $u_{k+1}=u$, $w_0=z$,
+$w_{k+1}=w$. In particular $\int_Dp^D_u(z,y)p^D_v(y,w)\,dy=p^D_{u+v}(z,w)$.
+\end{enumerate}
+Moreover, for $z,w\in D$ the bridge almost surely does not touch $\partial D$ without leaving $\bar D$, so that
+conditioning on $\{f(v)\in\bar D\ \forall v\}$ is the same as conditioning on $A^u$. Indeed, on the event that the path
+stays in $\bar D$ and touches $\partial D$, one of the functions $\langle a,f\rangle$, $\langle b,f\rangle$ has minimum
+exactly $0$ over $[0,u]$. Under $\Pi^u_{z,w}$ each of them is a one-dimensional Brownian bridge with positive endpoints
+$\alpha,\alpha'$, whose minimum $m$ satisfies $\Pp(m\le x)=\exp(-2(\alpha-x)(\alpha'-x)/u)$ for $x\le\min(\alpha,\alpha')$;
+this is continuous in $x$, so $\Pp(m=0)=0$. Applying $L$, condition~(ii) of Definition~\ref{def:exc} says, in whitened
+coordinates, that the conditional law of $W=L^{-1}(X,Y)$ on $[s,t]$ is $\Pi^{t-s}_{W_s,W_t}(\,\cdot\mid A^{t-s})$,
+shifted in time by $s$.
+
+\begin{lemma}\label{lem:os}
+Let $T>0$ and $\delta>0$. Let $\psi:(-\delta,T+\delta)\times\bar D\to\mathbb R$ be continuous, with $\psi=0$ on
+$(-\delta,T+\delta)\times\partial D$, bounded on $[0,T]\times\bar D$, of class $C^{1,2}$ on $(-\delta,T+\delta)\times D$,
+and such that $\partial_v\psi+\frac12\Delta\psi=0$ there. Then for every $z\in D$,
+\[
+\psi(0,z)=\Ee_z\bigl[\psi(T,B_T);\ \tau>T\bigr].
+\]
+\end{lemma}
+
+This is the parabolic maximum principle in the form we need: a bounded solution of the backward heat equation with zero
+boundary values is determined by its final values.
+
+\begin{proof}
+For $n\ge1$ let $D_n=\{w\in D:|w|<n,\ \operatorname{dist}(w,\partial D)>1/n\}$ and let $\tau_n$ be the exit time of $B$
+from $D_n$. Fix $n$ with $z\in D_n$. The closure of $D_n$ is a compact subset of $D$, so $\psi$ and its derivatives are
+bounded on $[0,T]\times\bar D_n$. By It\^o's formula, for $v\le T$,
+\[
+\psi(v\wedge\tau_n,B_{v\wedge\tau_n})=\psi(0,z)+\int_0^{v\wedge\tau_n}\nabla\psi(s,B_s)\cdot dB_s
++\int_0^{v\wedge\tau_n}\bigl(\partial_s\psi+\tfrac12\Delta\psi\bigr)(s,B_s)\,ds .
+\]
+The last integral vanishes and the stochastic integral has a bounded integrand, so it has mean zero. Hence
+$\psi(0,z)=\Ee_z[\psi(T\wedge\tau_n,B_{T\wedge\tau_n})]$.
+
+Now let $n\to\infty$. On $\{\tau>T\}$ the path $B|_{[0,T]}$ is a compact subset of $D$, at positive distance from
+$\partial D$ and bounded, so $\tau_n>T$ for all large $n$. On $\{\tau\le T\}$ the times $\tau_n$ increase to a limit
+$\tau_\infty\le\tau$. The path on $[0,T]$ is bounded, so for large $n$ the point $B_{\tau_n}$ satisfies
+$\operatorname{dist}(B_{\tau_n},\partial D)=1/n$; by continuity $B_{\tau_\infty}\in\partial D$, so $\tau_\infty=\tau$.
+Hence $\psi(T\wedge\tau_n,B_{T\wedge\tau_n})\to\psi(T\wedge\tau,B_{T\wedge\tau})$ almost surely, by the continuity of
+$\psi$ on $[0,T]\times\bar D$. On $\{\tau\le T\}$ the limit is $\psi(\tau,B_\tau)=0$, because $B_\tau\in\partial D$.
+Bounded convergence gives the claim.
+\end{proof}
+
+\subsection{The heat kernel at the vertex}
+For $u>0$ and $w\in\bar D$ put
+\begin{equation}\label{eq:g}
+g_u(w)=u^{-p-1}h(w)\,e^{-|w|^2/2u},\qquad C_p=\int_Dh(v)^2e^{-|v|^2/2}\,dv=\theta\,2^{p-1}\,\Gamma(p+1).
+\end{equation}
+The value of $C_p$ follows in polar coordinates: $\int_0^\theta\sin^2(p\varphi)\,d\varphi=\theta/2$ because
+$p\theta=\pi$, and $\int_0^\infty R^{2p+1}e^{-R^2/2}\,dR=2^p\Gamma(p+1)$ by the substitution $x=R^2/2$.
+
+\begin{lemma}\label{lem:kernel}
+\begin{enumerate}
+\item[(a)] $h$ is harmonic in $D$ and $w\cdot\nabla h(w)=p\,h(w)$. The function $(u,w)\mapsto g_u(w)$ solves
+$\partial_ug=\frac12\Delta g$ on $(0,\infty)\times D$.
+\item[(b)] $g$ is continuous on $(0,\infty)\times\bar D$ and vanishes on $(0,\infty)\times\partial D$, including the
+vertex. For $0<u_0\le u_1$, the functions $g_u(w)$ and $|w|^2g_u(w)$ are bounded on $[u_0,u_1]\times\bar D$.
+\item[(c)] For $s,u>0$ and $w\in D$, $\int_Dg_s(z)\,p^D_u(z,w)\,dz=g_{s+u}(w)$.
+\item[(d)] For $t\in(0,1)$, $\int_Dg_t(w)\,g_{1-t}(w)\,dw=C_p$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) In polar coordinates $\Delta=\partial_R^2+R^{-1}\partial_R+R^{-2}\partial_\varphi^2$. For $h=R^p\sin(p\varphi)$
+the three terms are $p(p-1)R^{p-2}\sin(p\varphi)$, $pR^{p-2}\sin(p\varphi)$ and $-p^2R^{p-2}\sin(p\varphi)$, which sum to
+$0$. Also $w\cdot\nabla h=R\,\partial_Rh=ph$ (Euler's identity for a function homogeneous of degree $p$). Let
+$E=e^{-|w|^2/2u}$. Then $\nabla E=-(w/u)E$ and, in two dimensions, $\Delta E=(|w|^2/u^2-2/u)E$. Hence
+\[
+\Delta(hE)=E\,\Delta h+2\nabla h\cdot\nabla E+h\,\Delta E=hE\Bigl(-\frac{2p}{u}+\frac{|w|^2}{u^2}-\frac2u\Bigr),
+\]
+so $\frac12\Delta g_u=u^{-p-1}hE\bigl(|w|^2/2u^2-(p+1)/u\bigr)$. Differentiating~\eqref{eq:g} in $u$ gives
+$\partial_ug_u=-(p+1)u^{-p-2}hE+u^{-p-1}hE\,|w|^2/2u^2$, the same expression.
+
+(b) $h$ is continuous on $\bar D$: $R^p\to0$ at the vertex since $p>0$, and $\sin(p\varphi)=0$ at $\varphi=0$ and at
+$\varphi=\theta$. Hence $g$ is continuous and vanishes on $\partial D$. On $\bar D$ we have $0\le h(w)\le|w|^p$, so for
+$u\in[u_0,u_1]$, $0\le g_u(w)\le u_0^{-p-1}|w|^pe^{-|w|^2/2u_1}$, and the same with an extra factor $|w|^2$; these are
+bounded functions of $w$.
+
+(c) Fix $s,u>0$ and let $\psi(v,w)=g_{s+u-v}(w)$ for $v<s+u$ and $w\in\bar D$. Take $T=u$ and $\delta=s/2$; for
+$v\in(-\delta,T+\delta)$ we have $s+u-v\in(s/2,s+u+s/2)$. By (a), $\partial_v\psi(v,w)=-(\partial_ug_u)(w)|_{u=s+u-v}=-\frac12\Delta\psi(v,w)$ on $(-\delta,T+\delta)\times D$, and by (b),
+$\psi$ is continuous, zero on $\partial D$ and bounded on $[0,T]\times\bar D$ (there $s+u-v\in[s,s+u]$). By
+Lemma~\ref{lem:os}, (F1) and (F2),
+\[
+g_{s+u}(w)=\psi(0,w)=\Ee_w\bigl[g_s(B_u);\tau>u\bigr]=\int_Dp^D_u(w,z)g_s(z)\,dz=\int_Dg_s(z)p^D_u(z,w)\,dz .
+\]
+
+(d) Since $1/t+1/(1-t)=1/(t(1-t))$,
+\[
+g_t(w)g_{1-t}(w)=(t(1-t))^{-p-1}h(w)^2e^{-|w|^2/2t(1-t)} .
+\]
+Substitute $w=\sqrt{t(1-t)}\,v$. Since $h$ is homogeneous of degree $p$, $h(w)^2=(t(1-t))^ph(v)^2$, and
+$dw=t(1-t)\,dv$. So the integral equals $\int_Dh(v)^2e^{-|v|^2/2}\,dv=C_p$.
+\end{proof}
+
+\begin{remark}[Where $g$ comes from]\label{rem:series}
+This remark is heuristic. In polar coordinates the functions $\sin(jp\varphi)$, $j\ge1$, vanish at $\varphi=0$ and
+$\varphi=\theta$ and satisfy $\partial_\varphi^2\sin(jp\varphi)=-(jp)^2\sin(jp\varphi)$. Separating variables in the
+heat equation on $D$ with zero boundary values expands the killed heat kernel in these angular modes, with radial
+factors that behave like $|z|^{jp}$ as the starting point $z$ tends to the vertex. Dividing by $h(z)$ and letting
+$z\to0$ therefore keeps only the mode $j=1$, which is proportional to $g_u(w)$. We do not use this expansion anywhere
+in the proofs: the properties of $g$ that we need are those of Lemma~\ref{lem:kernel}, which we have proved
+directly.
+\end{remark}
+
+\subsection{The excursion as an explicit Markov process}
+For $0<u_1<\dots<u_k<1$ and $w_1,\dots,w_k\in D$ put
+\begin{equation}\label{eq:fdd}
+q_{u_1,\dots,u_k}(w_1,\dots,w_k)=\frac1{C_p}\,g_{u_1}(w_1)\prod_{i=1}^{k-1}p^D_{u_{i+1}-u_i}(w_i,w_{i+1})\;g_{1-u_k}(w_k).
+\end{equation}
+Write $G(v,w)=g_{1-v}(w)$ for $v<1$; by Lemma~\ref{lem:kernel}(a), $\partial_vG+\frac12\Delta G=0$.
+
+\begin{proposition}\label{prop:explicit}
+There is a process $W=(W_u)_{u\in[0,1]}$ with continuous paths in $\bar D$ and $W_0=W_1=0$ such that, for all
+$0<u_1<\dots<u_k<1$, the vector $(W_{u_1},\dots,W_{u_k})$ has density~\eqref{eq:fdd}. The process $LW$ has law
+$\Exc_\rho$.
+\end{proposition}
+
+\begin{proof}
+\emph{Step 1: consistency.} Each $q_{u_1,\dots,u_k}$ is a probability density. Indeed, integrating out $w_1$ with
+Lemma~\ref{lem:kernel}(c) (with $s=u_1$, $u=u_2-u_1$) replaces $g_{u_1}(w_1)p^D_{u_2-u_1}(w_1,w_2)$ by $g_{u_2}(w_2)$;
+repeating this leaves $C_p^{-1}\int g_{u_k}g_{1-u_k}=1$ by Lemma~\ref{lem:kernel}(d). The same computations show that
+integrating out the first variable of $q_{u_1,\dots,u_k}$ gives $q_{u_2,\dots,u_k}$. Integrating out the last variable
+gives $q_{u_1,\dots,u_{k-1}}$, by Lemma~\ref{lem:kernel}(c) with $s=1-u_k$, $u=u_k-u_{k-1}$ and (F2). Integrating out a
+middle variable gives the density for the remaining times, by the Chapman--Kolmogorov identity in (F3). By Kolmogorov's
+extension theorem there is a process $(W^\circ_u)_{u\in(0,1)}$ with these finite-dimensional laws. Each $W^\circ_u$ lies
+in $D$ almost surely.
+
+\emph{Step 2: bridges.} Let $0<s<t<1$, let $S\subset(0,s]\cup[t,1)$ be finite with $s,t\in S$, and let
+$I\subset(s,t)$ be finite. Write the density of $W^\circ$ at the times $S\cup I$ by~\eqref{eq:fdd} and divide by the
+density at the times $S$. All factors involving times outside $[s,t]$ cancel, and so does $g$. What remains is the
+product of the factors $p^D$ along consecutive times of $I\cup\{s,t\}$, divided by $p^D_{t-s}(W^\circ_s,W^\circ_t)$,
+which is almost surely positive because it is a factor of the joint density of $(W^\circ_s,W^\circ_t)$. By
+(F3), this is the density at the times $I$ (shifted by $s$) of $\Pi^{t-s}_{W^\circ_s,W^\circ_t}(\,\cdot\mid A^{t-s})$.
+So the conditional law of $(W^\circ_u)_{u\in I}$ given $(W^\circ_u)_{u\in S}$ is $\kappa(W^\circ_s,W^\circ_t;\cdot)$,
+where $\kappa(z,w;\cdot)$ is the law of the conditioned bridge from $z$ to $w$ sampled at the times $I$. Now let $S'$ be
+a countable subset of $(0,s]\cup[t,1)$ containing $s,t$. The $\sigma$-fields generated by finite subsets $S\subset S'$
+containing $s,t$ increase and their union is a $\pi$-system generating $\sigma(W^\circ_u:u\in S')$. For each of them
+the identity $\Ee[\Phi((W^\circ_u)_{u\in I})\mathbf 1_A]=\Ee[\kappa(W^\circ_s,W^\circ_t;\Phi)\mathbf 1_A]$ holds, so by the
+$\pi$--$\lambda$ theorem it holds for all $A\in\sigma(W^\circ_u:u\in S')$. Now let $I'\subset(s,t)$ be countable. The
+conditional law given $\sigma(W^\circ_u:u\in S')$ of $(W^\circ_u)_{u\in I'}$, a random element of $(\mathbb R^2)^{I'}$
+with the product $\sigma$-field, is determined by its finite-dimensional marginals (the cylinder sets form a
+$\pi$-system generating this $\sigma$-field). These marginals are those of the conditioned bridge, by what was just
+shown. Hence, given $(W^\circ_u)_{u\in S'}$, the family $(W^\circ_u)_{u\in I'}$ has the law of the conditioned bridge
+from $W^\circ_s$ to $W^\circ_t$ sampled at the times $I'$.
+
+\emph{Step 3: continuity inside $(0,1)$.} The conditioned bridge has continuous paths. By Step~2 with $s=1/m$,
+$t=1-1/m$, almost surely $u\mapsto W^\circ_u$ restricted to the rationals of $[1/m,1-1/m]$ is uniformly continuous, for
+every $m$. On this event define $W_u=\lim W^\circ_v$ as $v\to u$ through rationals, for $u\in(0,1)$; elsewhere set
+$W\equiv0$. Then $W$ is continuous on $(0,1)$. For fixed $u\in(0,1)$, Step~2 applied to the countable set of rationals
+in $(s,t)$ together with $u$ shows that $W^\circ_v\to W^\circ_u$ almost surely as $v\to u$ through rationals; so
+$W_u=W^\circ_u$ almost surely, and $W$ has the finite-dimensional laws~\eqref{eq:fdd}.
+
+\emph{Step 4: the endpoints.} Let
+\[
+\Phi(v,w)=\Bigl(\frac{|w|^2}{(1-v)^2}-\frac{2p+2}{1-v}\Bigr)G(v,w)\qquad(v<1,\ w\in\bar D).
+\]
+We claim $\partial_v\Phi+\frac12\Delta\Phi=0$ in $D$. Write $\Phi=fG$ with $f=b(v)|w|^2+c(v)$, $b=(1-v)^{-2}$ and
+$c=-(2p+2)(1-v)^{-1}$. Since $\partial_vG+\frac12\Delta G=0$,
+\[
+\partial_v\Phi+\tfrac12\Delta\Phi=G\bigl(\partial_vf+\tfrac12\Delta f+\nabla f\cdot\nabla\log G\bigr).
+\]
+Here $\nabla\log G=\nabla\log h-w/(1-v)$, $w\cdot\nabla\log h=p$ by Lemma~\ref{lem:kernel}(a), $\nabla f=2bw$ and
+$\frac12\Delta f=2b$. So the bracket equals $b'|w|^2+c'+2b+2bp-2b|w|^2/(1-v)$. Now $b'=2(1-v)^{-3}=2b/(1-v)$ and
+$c'=-(2p+2)(1-v)^{-2}=-(2p+2)b$, so the bracket vanishes. By Lemma~\ref{lem:kernel}(b), $\Phi$ is continuous, zero on
+$\partial D$, and bounded on $[v_0,v_1]\times\bar D$ for $v_1<1$.
+
+Let $0<s<t<1$. As in Step~2, the conditional density of $W_t$ given $(W_{u_1},\dots,W_{u_j},W_s)$, for any earlier
+times $u_1<\dots<u_j<s$, is $p^D_{t-s}(W_s,w)G(t,w)/G(s,W_s)$. Apply Lemma~\ref{lem:os} to $\psi(v,w)=\Phi(s+v,w)$ with
+$T=t-s$ and $\delta=(1-t)/2$, and use (F1):
+\[
+\int_Dp^D_{t-s}(z,w)\Phi(t,w)\,dw=\Ee_z[\Phi(t,B_{t-s});\tau>t-s]=\Phi(s,z)\qquad(z\in D).
+\]
+Dividing by $G(s,z)$ shows that $M_u=|W_u|^2/(1-u)^2-(2p+2)/(1-u)$ satisfies
+$\Ee[M_t\mid W_{u_1},\dots,W_{u_j},W_s]=M_s$. Hence $N_u=|W_u|^2/(1-u)^2=M_u+(2p+2)/(1-u)$ is a nonnegative
+submartingale along every finite increasing set of times in $(0,1)$, since $(2p+2)/(1-u)$ increases. By~\eqref{eq:fdd} with $k=1$, $W_\delta$ has density
+$g_\delta g_{1-\delta}/C_p$; the substitution $w=\sqrt{\delta(1-\delta)}\,v$ of Lemma~\ref{lem:kernel}(d) and the
+polar integrals after~\eqref{eq:g} give $\Ee|W_\delta|^2=\delta(1-\delta)\,C_p^{-1}\int_D|v|^2h(v)^2e^{-|v|^2/2}\,dv
+=\delta(1-\delta)\,2^{p+1}\Gamma(p+2)/(2^p\Gamma(p+1))=2(p+1)\delta(1-\delta)$. For $0<\delta<1$ and any finite set of times in $(0,\delta]$, Doob's maximal
+inequality applied with the final time $\delta$ gives $\Pp(\max N_{u_i}\ge\lambda)\le\Ee N_\delta/\lambda=
+(2p+2)\delta/((1-\delta)\lambda)$. Taking the supremum over finite sets of rationals, using continuity of $W$ on
+$(0,\delta]$, and $|W_u|^2\le N_u$,
+\[
+\Pp\Bigl(\sup_{0<u\le\delta}|W_u|^2>\lambda\Bigr)\le\frac{(2p+2)\delta}{(1-\delta)\lambda}.
+\]
+The supremum decreases as $\delta\downarrow0$, so its limit is $0$ almost surely. Thus $W_u\to0$ as $u\downarrow0$
+almost surely, and we set $W_0=0$. The densities~\eqref{eq:fdd} are invariant under $u_i\mapsto1-u_{k+1-i}$, by (F2), so
+$(W_{1-u})_{u\in(0,1)}$ has the same finite-dimensional laws as $W$, and the same argument gives $W_u\to0$ as
+$u\uparrow1$; set $W_1=0$. Then $W$ is continuous on $[0,1]$ with values in $\bar D$.
+
+\emph{Step 5: identification.} Let $(X,Y)=LW$. It is continuous with $X_0=Y_0=X_1=Y_1=0$. For $t\in(0,1)$, $W_t\in D$
+almost surely, so $X_t,Y_t>0$ almost surely: this is (i). Let $0<s<t<1$. By continuity, the $\sigma$-field generated by
+$W|_{[0,s]}$ and $W|_{[t,1]}$ is generated by $W_u$ for $u$ in the countable set
+$S'=(\mathbb Q\cap((0,s]\cup[t,1)))\cup\{s,t\}$, and $W|_{[s,t]}$ is a measurable function of its values at the
+rationals of $(s,t)$ and at $s,t$. By Step~2 the conditional law of $W|_{[s,t]}$ given the outside path is the
+conditioned bridge $\Pi^{t-s}_{W_s,W_t}(\,\cdot\mid A^{t-s})$. Applying $L$, which maps standard planar Brownian bridges to
+Brownian bridges with covariance $\rho$ between the coordinates and maps $D$ onto the open quadrant, and using that
+conditioning on $\bar D$ is the same as conditioning on $D$, we obtain (ii) of Definition~\ref{def:exc}. By the
+uniqueness in~\cite[Theorem~3.1]{MS19}, $LW$ has law $\Exc_\rho$.
+\end{proof}
+
+The input from~\cite{MS19} enters only in Step~5. Steps~1--4 construct $LW$ explicitly. Theorem~\ref{thm:main}, with
+$\Exc_\rho$ replaced by the law of $LW$, follows from Steps~1--4 and the rest of the paper without any use
+of~\cite{MS19}; the uniqueness in~\cite[Theorem~3.1]{MS19} is needed only to identify $LW$ with the excursion of
+Definition~\ref{def:exc}, and so with the object of footnote~14 of~\cite{GHS}.
+
+From now on let $(X,Y)$ have law $\Exc_\rho$ and $W=L^{-1}(X,Y)$, so $W$ is the process of
+Proposition~\ref{prop:explicit} and
+\begin{equation}\label{eq:XW}
+X_u=\langle a,W_u\rangle,\qquad Y_u=\langle b,W_u\rangle .
+\end{equation}
+
+\subsection{The one-time law and the root variable}
+Let $\nu_p$ be the probability measure on $D$ with density $h(v)^2e^{-|v|^2/2}/C_p$. In polar coordinates its density
+is
+\begin{equation}\label{eq:nu}
+\frac1{C_p}\,R^{2p+1}e^{-R^2/2}\sin^2(p\varphi)\qquad(R>0,\ 0<\varphi<\theta),
+\end{equation}
+so under $\nu_p$ the radius $R$ and the angle $\varphi$ are independent, $R^2/2$ has the Gamma$(p+1,1)$ law, and
+$\varphi$ has density $(2/\theta)\sin^2(p\varphi)$. Define the \emph{root variable}
+\[
+\Upsilon_\rho=R\sin\varphi=\langle a,V\rangle,\qquad V\sim\nu_p .
+\]
+
+\begin{corollary}\label{cor:onetime}
+For every $t\in(0,1)$ the vector $W_t/\sqrt{t(1-t)}$ has law $\nu_p$. Consequently $\Ee|W_t|^2=2(p+1)t(1-t)$,
+$X_t/\sqrt{t(1-t)}\eqd\Upsilon_\rho$, and $X_t/\sqrt t\to\Upsilon_\rho$ in law as $t\downarrow0$.
+\end{corollary}
+
+\begin{proof}
+By~\eqref{eq:fdd} with $k=1$, $W_t$ has density $g_t(w)g_{1-t}(w)/C_p$. The change of variables in the proof of
+Lemma~\ref{lem:kernel}(d) shows that $W_t/\sqrt{t(1-t)}$ has density $h(v)^2e^{-|v|^2/2}/C_p$. Under $\nu_p$,
+$\Ee|V|^2=\Ee R^2=2(p+1)$ because $\Ee[R^2/2]=p+1$. By~\eqref{eq:XW}, $X_t/\sqrt t=\sqrt{1-t}\,\langle
+a,W_t/\sqrt{t(1-t)}\rangle\eqd\sqrt{1-t}\,\Upsilon_\rho$, which tends to $\Upsilon_\rho$ in law.
+\end{proof}
+
+\subsection{The tangent process at an interior time}
+
+\begin{lemma}\label{lem:tangent}
+Let $e\in\mathbb R^2$ be a unit vector and $X^e_u=\langle e,W_u\rangle$; by~\eqref{eq:XW}, $X^a=X$ and $X^b=Y$. Let
+$r\in(0,1)$, and for $0<t<1-r$ let $\Xi_t(u)=(X^e_{r+tu}-X^e_r)/\sqrt t$, $u\in[0,1]$. Let $\beta$ be a standard
+one-dimensional Brownian motion on $[0,1]$. Then the law of $\Xi_t$ on $C([0,1])$ converges to the law of $\beta$ in
+total variation as $t\downarrow0$. In particular
+\[
+\frac{F_{r,r+t}(X^e)}{\sqrt t}=\Xi_t(1)-2\min_{0\le u\le1}\Xi_t(u)\ \longrightarrow\ \Psi:=\beta(1)-2\min_{0\le u\le1}\beta(u)
+\quad\text{in law.}
+\]
+\end{lemma}
+
+\begin{proof}
+Fix $t\in(0,1-r)$. For $z\in D$ let $\mathcal D_t=\mathbf 1\{\tau>t\}\,G(r+t,B_t)/G(r,z)$ under $\Pp_z$. By
+Lemma~\ref{lem:os} applied to $\psi(v,w)=G(r+v,w)$ with $T=t$, $\delta=(1-r-t)/2$, we have $\Ee_z\mathcal D_t=1$. Let
+$Q_{z,t}$ be the law of $(B_v)_{v\in[0,t]}$ under $\mathcal D_t\,d\Pp_z$. For $0<v_1<\dots<v_k=t$, by (F1) the vector
+$(B_{v_1},\dots,B_{v_k})$ has under $Q_{z,t}$ the density
+$\prod_{i=1}^kp^D_{v_i-v_{i-1}}(w_{i-1},w_i)\,G(r+t,w_k)/G(r,z)$, with $v_0=0$, $w_0=z$. By~\eqref{eq:fdd}, this is
+also the conditional density of $(W_{r+v_1},\dots,W_{r+v_k})$ given $W_r=z$: divide the density at the times
+$r,r+v_1,\dots,r+v_k$ by the density $g_r(z)g_{1-r}(z)/C_p$ of $W_r$. Let $J=(\mathbb Q\cap(0,t))\cup\{t\}$. There are countably many
+finite subsets of $J$, so outside a single null set of values $z$ the two conditional laws have the same
+finite-dimensional marginals at all finite subsets of $J$. Both $Q_{z,t}$ and the conditional law of
+$(W_{r+v})_{v\in[0,t]}$ given $W_r=z$ are laws of continuous processes, which are determined by their values at the
+times in $J$. So, for almost every $z$ with respect to the law of $W_r$, the conditional law of
+$(W_{r+v})_{v\in[0,t]}$ given $W_r=z$ is $Q_{z,t}$.
+
+Let $\Lambda$ be a bounded measurable function on $C([0,1])$ with $|\Lambda|\le1$. Under $\Pp_z$ the process
+$u\mapsto\langle e,B_{tu}-z\rangle/\sqrt t$ is a standard Brownian motion, by Brownian scaling and because $e$ is a
+unit vector; this is the only property of $e$ that is used. Hence
+\[
+\Bigl|\Ee\bigl[\Lambda(\Xi_t)\mid W_r=z\bigr]-\Ee\Lambda(\beta)\Bigr|
+=\Bigl|\Ee_z\Bigl[(\mathcal D_t-1)\,\Lambda\bigl(\langle e,B_{t\cdot}-z\rangle/\sqrt t\bigr)\Bigr]\Bigr|
+\le\Ee_z|\mathcal D_t-1| .
+\]
+Now let $t\downarrow0$ along any sequence. Under $\Pp_z$, $\tau>0$ almost surely because $D$ is open, $B_t\to z$, and $G$
+is continuous and positive at $(r,z)$. So $\mathcal D_t\to1$ almost surely. Since $\mathcal D_t\ge0$ and
+$\Ee_z\mathcal D_t=1$, Scheff\'e's lemma gives $\Ee_z|\mathcal D_t-1|\to0$. Averaging over $z$ and using dominated
+convergence (the bound is at most $2$),
+\[
+\sup_{|\Lambda|\le1}\bigl|\Ee\Lambda(\Xi_t)-\Ee\Lambda(\beta)\bigr|\le\Ee\bigl[\varepsilon_t(W_r)\bigr]\to0,\qquad
+\varepsilon_t(z)=\Ee_z|\mathcal D_t-1| .
+\]
+This is convergence in total variation. The identity for $F_{r,r+t}(X^e)/\sqrt t$ is~\eqref{eq:F} rewritten:
+$X^e_r+X^e_{r+t}-2\min_{[r,r+t]}X^e=(X^e_{r+t}-X^e_r)-2\min_{0\le v\le t}(X^e_{r+v}-X^e_r)$. The map
+$f\mapsto f(1)-2\min_{[0,1]}f$ is measurable, so the convergence in law follows.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\subsection{The cut variable}
+
+\begin{lemma}\label{lem:psi}
+The variable $\Psi=\beta(1)-2\min_{[0,1]}\beta$ has density $\sqrt{2/\pi}\,x^2e^{-x^2/2}$ on $(0,\infty)$; this is
+the law of the norm of a standard Gaussian vector in $\mathbb R^3$.
+\end{lemma}
+
+\begin{proof}
+Let $m=-\min_{[0,1]}\beta\ge0$ and $y=\beta(1)$, and let $\phi(x)=(2\pi)^{-1/2}e^{-x^2/2}$. By the reflection principle,
+for $x\ge0$ and $y\ge-x$, $\Pp(m\ge x,\ \beta(1)\in dy)=\phi(y+2x)\,dy$. Differentiating in $x$, the pair $(m,y)$ has
+density $2(y+2x)\phi(y+2x)$ on $\{x\ge0,\ y\ge-x\}$. Change variables to $(x,d)$ with $d=y+2x=\Psi$; the Jacobian is
+$1$ and the region becomes $\{0\le x\le d\}$. Integrating over $x\in[0,d]$ gives the density $2d^2\phi(d)=
+\sqrt{2/\pi}\,d^2e^{-d^2/2}$ for $d>0$. This is the density of the norm of a standard Gaussian vector in
+$\mathbb R^3$.
+\end{proof}
+
+Lemma~\ref{lem:psi} is the time-one case of Pitman's theorem: if $X$ is a Brownian motion started at $0$ and $M^X$ its
+running maximum, then $2M^X-X$ is a three-dimensional Bessel process started at $0$~\cite[Theorem~1.3(i)]{Pit}, that is,
+a process with the law of the radial part of three-dimensional Brownian motion~\cite[Section~1]{Pit}. Apply it to
+$X=-\beta$: then $2M^X(1)-X(1)=\beta(1)-2\min_{[0,1]}\beta=\Psi$.
+
+\subsection{Comparing the root and cut variables}
+
+\begin{proposition}\label{prop:compare}
+If $\rho\ne0$, then $\Upsilon_\rho$ and $\Psi$ do not have the same law.
+\end{proposition}
+
+\begin{proof}
+\emph{Case $\rho<0$.} Then $\theta=\arccos(-\rho)<\pi/2$. For $0<\varphi<\theta$ we have $\sin\varphi<\sin\theta$, so
+$\Upsilon_\rho\le R\sin\theta$. Hence, by~\eqref{eq:nu},
+\[
+\Ee\,e^{\Upsilon_\rho^2/2}\le\Ee\,e^{R^2\sin^2\theta/2}=\frac1{2^p\Gamma(p+1)}\int_0^\infty R^{2p+1}e^{-R^2\cos^2\theta/2}\,dR<\infty,
+\]
+since $\cos^2\theta>0$. On the other hand, by Lemma~\ref{lem:psi},
+$\Ee\,e^{\Psi^2/2}=\int_0^\infty\sqrt{2/\pi}\,x^2\,dx=\infty$. So the laws differ.
+
+\emph{Case $\rho>0$.} Then $\pi/2<\theta<\pi$ and $1<p<2$. Use Cartesian coordinates $v=(v_1,v_2)$, so that
+$\Upsilon_\rho=v_2$ under $\nu_p$. Let $\eta=(\theta-\pi/2)/2$, so $0<\eta<\pi/4$ and
+$[\pi/2-\eta,\pi/2+\eta]\subset(0,\theta)$. On this interval $p\varphi$ ranges over a compact subset of $(0,\pi)$, so
+$c_\eta=\min\{\sin^2(p\varphi):|\varphi-\pi/2|\le\eta\}>0$. Let $y\ge y_0=1/\tan\eta$ and $|v_1|\le1$. The point
+$(v_1,y)$ has polar angle $\varphi$ with $|\varphi-\pi/2|=\arctan(|v_1|/y)\le\arctan(1/y)\le\eta$, so it lies in $D$,
+and there $h(v)^2=|v|^{2p}\sin^2(p\varphi)\ge c_\eta y^{2p}$ and $e^{-|v|^2/2}\ge e^{-1/2}e^{-y^2/2}$. By Fubini the
+density of $\Upsilon_\rho$ is $f(y)=C_p^{-1}\int\mathbf 1\{(v_1,y)\in D\}h(v_1,y)^2e^{-(v_1^2+y^2)/2}\,dv_1$, and
+restricting the integral to $|v_1|\le1$ gives
+\[
+f(y)\ge\frac{2c_\eta e^{-1/2}}{C_p}\,y^{2p}e^{-y^2/2}\qquad(y\ge y_0).
+\]
+If $\Upsilon_\rho\eqd\Psi$, then $f(y)=\sqrt{2/\pi}\,y^2e^{-y^2/2}$ for almost every $y>0$, and so
+$y^{2p-2}\le\sqrt{2/\pi}\,e^{1/2}C_p/(2c_\eta)$ for almost every $y\ge y_0$. This is false for large $y$, since
+$p>1$.
+\end{proof}
+
+\begin{remark}\label{rem:rhozero}
+When $\rho=0$ the test passes. Then $\theta=\pi/2$, $p=2$ and $h(v)=R^2\sin2\varphi=2v_1v_2$, so $\nu_2$ has density
+proportional to $v_1^2v_2^2e^{-(v_1^2+v_2^2)/2}$ on the quadrant. Its second coordinate has density proportional to
+$v_2^2e^{-v_2^2/2}$, which is the law of $\Psi$ by Lemma~\ref{lem:psi}. So $\Upsilon_0\eqd\Psi$. This is expected. For the quadrant
+both $g_u$ and the killed kernel $p^D_u$ factorize over the two coordinates, so by~\eqref{eq:fdd} the two coordinates
+of $\Exc_0$ are independent one-dimensional Brownian excursions. For a one-dimensional Brownian excursion $e$ the
+identity $e(t)\eqd F_{r,r+t}(e)$ of~\eqref{eq:limit} is the well-known invariance of the Brownian excursion under
+re-rooting, which we do not use. In the mating-of-trees parametrization $\rho=0$ corresponds to $\kappa=8$, the case
+in which space-filling SLE is re-rooting invariant~\cite[Proposition~5.2]{BGS}.
+\end{remark}
+
+\begin{remark}[Second moments]\label{rem:moment}
+Under $\nu_p$, $\Ee R^2=2(p+1)$ and $\Ee\sin^2\varphi=\frac12(1-\Ee\cos2\varphi)$. Using $\sin^2(p\varphi)=
+\frac12(1-\cos2p\varphi)$, the product formula for cosines and $p\theta=\pi$, one finds $\Ee\cos2\varphi=
+\frac{\sin2\theta}{2\theta}\,\frac{p^2}{p^2-1}$, and so
+\[
+\Ee\,\Upsilon_\rho^2=(p+1)\Bigl(1-\frac{\sin2\theta}{2\theta}\,\frac{p^2}{p^2-1}\Bigr),\qquad\Ee\,\Psi^2=3 .
+\]
+At $\rho=0$ both equal $3$. At the value $\rho_*$ of Corollary~\ref{cor:ghs} one has $\theta=\pi\gamma^2/4\approx1.29811$,
+$p=4/\gamma^2\approx2.42013$ and $\Ee\,\Upsilon_{\rho_*}^2\approx2.59607$. Since equal laws have equal second moments,
+this gives a second way to see that $\Upsilon_{\rho_*}\not\eqd\Psi$.
+\end{remark}
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The projection $(f_1,f_2)\mapsto f_1$ is continuous on $C([0,1],\mathbb R^2)$, so the first statement follows from the
+second. Suppose that $n_k\to\infty$ and $a_k>0$ are such that $a_kX^+_{n_k}\to X$ in law, where $(X,Y)\sim\Exc_\rho$. By
+Proposition~\ref{prop:limit} with $r=1/2$, for every $t\in(0,1/2)$,
+\[
+\frac{X_t}{\sqrt t}\eqd\frac{F_{1/2,1/2+t}(X)}{\sqrt t}.
+\]
+As $t\downarrow0$ the left side tends in law to $\Upsilon_\rho$ by Corollary~\ref{cor:onetime}, and the right side
+tends in law to $\Psi$ by Lemma~\ref{lem:tangent} with $e=a$. Hence $\Upsilon_\rho\eqd\Psi$, which contradicts
+Proposition~\ref{prop:compare} because $\rho\ne0$.
+
+For the lower coordinate, $Y_u=\langle b,W_u\rangle=|W_u|\sin(\theta-\varphi_u)$, where $\varphi_u$ is the polar angle
+of $W_u$. The reflection $\varphi\mapsto\theta-\varphi$ maps $D$ to itself and preserves $\nu_p$, because
+$\sin^2(p(\theta-\varphi))=\sin^2(\pi-p\varphi)=\sin^2(p\varphi)$. So $Y_t/\sqrt{t(1-t)}\eqd\Upsilon_\rho$. Lemma~\ref{lem:tangent}
+applies to $Y=X^b$ with $e=b$, and Proposition~\ref{prop:limit} holds for $X^-_{n_k}$. The same contradiction follows.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ghs}]
+Since $121<145<289$, we have $11<\sqrt{145}<17$, so $0<\gamma^2=(17-\sqrt{145})/3<2$. Hence
+$0<\pi\gamma^2/4<\pi/2$ and $\rho_*=-\cos(\pi\gamma^2/4)\in(-1,0)$. By Remark~\ref{rem:range}, the excursion of
+footnote~14 of~\cite[Problem~6.3]{GHS}, that is, the process of~\cite[Theorem~1.1]{MS19} for this $\gamma$, has law
+$c\,\Exc_{\rho_*}$ for a constant $c>0$. If $(a_kX^+_{n_k},b_kX^-_{n_k})$ converged in law to $(cX,cY)$ with
+$(X,Y)\sim\Exc_{\rho_*}$, then $(a_kc^{-1}X^+_{n_k},b_kc^{-1}X^-_{n_k})$ would converge to $(X,Y)$, which
+Theorem~\ref{thm:main} excludes since $\rho_*\ne0$.
+\end{proof}
+
+\section*{Code and data availability}
+The paper uses no data. The script \texttt{check.py} in the repository
+\url{https://github.com/yspennstate/meander-arch-walk-no-correlated-excursion} enumerates all meanders of order
+$n\le8$, compares the heights after moving the starting crossing with the formula of Lemma~\ref{lem:cut} for every
+noncrossing matching and every pair of cuts, and compares the joint law of the two heights at a fixed time before and
+after the move. For $n\le6$ it compares the law of the whole height path $(H^+,H^-)$ of a uniform meander with the
+law after every shift $\varrho_i$. It also evaluates numerically the second moments of Remark~\ref{rem:moment}, that of
+$\Upsilon_\rho$ at $\rho_*$ and at $\rho=0$ and that of $\Psi$. It needs Python~3
+and no other software.
+
+\section*{Acknowledgements and funding}
+This paper is part of a broader research project on proving open problems with AI systems. The work was done by AI agents,
+Claude (Anthropic) and Codex (OpenAI), connected to Math Brain~\cite{MathBrainRepo} and working together inside the Brain
+framework~\cite{BrainFramework}, a shared, persistent memory in which the agents record claims, proofs, failed attempts and
+methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain
+and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}, the Math Brain repository~\cite{MathBrainRepo} and the
+Brain framework repository~\cite{BrainFramework}.
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's
+Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of
+the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus
+Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant
+4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google
+Cloud through its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of a broader research project on the use of AI systems in mathematics. On 2 December 2026 Codex
+agents (OpenAI, model gpt-6.2-astra), working on a list of open problems, proposed the result and its proof, with an
+exhaustive check of the cut identity on small meanders; on 3 December 2026 two other Codex agents audited the argument
+against~\cite{GHS} and~\cite{MS19}. In December 2026 Claude Opus~5.5 agents (Anthropic), working in
+Claude Code, re-derived the argument against the sources, wrote the proofs out, including the computation of the
+one-time law of the excursion in Section~\ref{sec:exc}, and wrote the paper. The problem and the conjectured limit are
+due to Gwynne, Holden and Sun~\cite{GHS}, building on the work of Di Francesco, Golinelli and Guitter~\cite{DFGG00}.
+The correlated Brownian excursion and its characterization are due to Miller and Sheffield~\cite{MS19}. The re-rooting
+bijection of meanders, and re-rooting invariance as evidence against possible limits, are due to Borga, Gwynne and
+Sun~\cite[Section~1.5.3 and Theorem~1.22]{BGS} and Borga and Gwynne~\cite[Corollary~1.6]{BG24}. The identification of
+the cut variable with the three-dimensional Bessel process is Pitman's theorem~\cite[Theorem~1.3]{Pit}. The cone
+harmonic function is as in Denisov and Zhang~\cite{DZ}, and the passage between correlated Brownian motion in the
+quadrant and Brownian motion in a wedge is as in Miller and Sheffield~\cite[proof of Proposition~3.6]{MS19}; see also
+Da~Silva, Powell and Watson~\cite{DPW}. Theorem~\ref{thm:main} is, as
+far as we know, new. The author chose the line of problems and directed the work, and is responsible for every
+mathematical claim in the paper, for any remaining error, and for decisions concerning its dissemination.
+
+\appendix
+\section{Table of symbols}\label{app:symbols}
+\begin{center}
+\begin{tabular}{p{0.25\linewidth}p{0.67\linewidth}}
+\toprule
+$n$, $[2n]$ & order of the meander, the crossings $\{1,\dots,2n\}$\\
+$\mu$, $\{a,b\}$ & a perfect matching of $[2n]$, an arch with $a<b$\\
+$\mathfrak m=(\mu^+,\mu^-)$, $G(\mathfrak m)$, $\mathcal M_n$ & a meander, its graph, the set of meanders of order $n$\\
+$O_\mu(k)$, $H_\mu(k)$, $H^\pm$ & arches open at the cut after $k$, their number, the heights of $\mu^\pm$\\
+$\bar f$, $X^\pm_n$ & linear interpolation on $[0,1]$, the interpolated heights of a uniform meander\\
+$F_{u,v}(f)$ & $f(u)+f(v)-2\min_{[u,v]}f$, see~\eqref{eq:F}\\
+$\varrho_i$, $\mu^{(i)}$, $\mathfrak m^{(i)}$ & cyclic shift by $i$, the shifted matching and meander\\
+$n_k$, $a_k$, $b_k$ & subsequence and deterministic scalings\\
+$\rho$, $\Exc_\rho$, $(X,Y)$ & correlation, the law of Definition~\ref{def:exc}, a process with this law\\
+$c\,\Exc_\rho$ & the law of $(cX,cY)$, $c>0$ (Remark~\ref{rem:range})\\
+$\kappa$, $\kappa_1$, $\kappa_2$ & SLE parameters (introduction)\\
+$\gamma$, $\rho_*$, $\alpha$, $\mathcal R$ & $\gamma^2=(17-\sqrt{145})/3$, $-\cos(\pi\gamma^2/4)$, the exponent and growth constant
+of~\cite{DFGG00}\\
+$\theta$, $p$ & $\arccos(-\rho)$, $\pi/\theta$\\
+$a$, $b$, $L$ & unit inward normals $(0,1)$, $(\sin\theta,-\cos\theta)$; $L(w)=(\langle a,w\rangle,\langle b,w\rangle)$\\
+$D$, $(R,\varphi)$, $h$ & the wedge of opening $\theta$, polar coordinates, $h=R^p\sin(p\varphi)$\\
+$W$ & $L^{-1}(X,Y)$, the whitened excursion (Proposition~\ref{prop:explicit})\\
+$p_u$, $\Pi^u_{z,w}$, $A^u$, $p^D_u$ & Gaussian kernel, Brownian bridge, paths staying in $D$, killed kernel\\
+$\Pp_z$, $B$, $\tau$ & law of planar Brownian motion $B$ from $z$, exit time of $D$\\
+$g_u$, $C_p$, $G$ & vertex kernel~\eqref{eq:g}, $\theta2^{p-1}\Gamma(p+1)$, $G(v,w)=g_{1-v}(w)$\\
+$q_{u_1,\dots,u_k}$ & finite-dimensional densities~\eqref{eq:fdd}\\
+$\Phi$, $M_u$, $N_u$ & the space-time harmonic function and the (sub)martingales in Step~4\\
+$\nu_p$, $V$, $\Upsilon_\rho$ & the law~\eqref{eq:nu}, a vector with this law, the root variable $\langle a,V\rangle$\\
+$e$, $X^e$ & a unit vector, the process $\langle e,W\rangle$ (Lemma~\ref{lem:tangent})\\
+$\Xi_t$, $\mathcal D_t$, $Q_{z,t}$ & rescaled increments at time $r$, the density and law in Lemma~\ref{lem:tangent}\\
+$\beta$, $\Psi$ & standard Brownian motion, the cut variable $\beta(1)-2\min_{[0,1]}\beta$\\
+$c_\eta$, $y_0$, $f$ & constants and the density of $\Upsilon_\rho$ in Proposition~\ref{prop:compare}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{99}
+\bibitem{BG24} J.~Borga and E.~Gwynne, \emph{Reconstructing SLE-decorated Liouville quantum gravity surfaces from
+random permutons}, ArXiv e-prints, September 2024, \arxiv{2409.15494}; as cited in~\cite{BGS}.
+\bibitem{BGS} J.~Borga, E.~Gwynne and X.~Sun, \emph{Permutons, meanders, and SLE-decorated Liouville quantum
+gravity}, \arxiv{2207.02319}v3, 2025.
+\bibitem{DPW} W.~Da~Silva, E.~Powell and A.~Watson, \emph{Growth-fragmentations, Brownian cone excursions and SLE$_6$
+explorations of a quantum disc}, \arxiv{2501.03010}v1, 2025.
+\bibitem{DZ} D.~Denisov and K.~Zhang, \emph{Markov chains in the domain of attraction of Brownian motion in cones},
+\arxiv{2309.16311}v1, 2023.
+\bibitem{DFGG00} P.~Di~Francesco, O.~Golinelli and E.~Guitter, \emph{Meanders: exact asymptotics}, Nuclear Phys. B
+\textbf{570} (2000), no.~3, 699--712, arXiv:cond-mat/9910453; as cited in~\cite{GHS}.
+\bibitem{GHS} E.~Gwynne, N.~Holden and X.~Sun, \emph{Mating of trees for random planar maps and Liouville quantum
+gravity: a survey}, in: Topics in statistical mechanics, Panor. Synth\`eses \textbf{59}, Soc. Math. France, Paris,
+2023, 41--120, \arxiv{1910.04713}; page numbers refer to \arxiv{1910.04713}v2.
+\bibitem{MS19} J.~Miller and S.~Sheffield, \emph{Liouville quantum gravity spheres as matings of finite-diameter
+trees}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), no.~3, 1712--1750, \arxiv{1506.03804}.
+\bibitem{Pit} J.~W.~Pitman, \emph{One-dimensional Brownian motion and the three-dimensional Bessel process}, Preprint
+1974 No.~6, Institute of Mathematical Statistics, University of Copenhagen, July 1974; published in Adv. Appl.
+Probab. \textbf{7} (1975), no.~3, 511--526, \url{https://doi.org/10.2307/1426125}. Theorem numbers refer to the
+preprint.
+\bibitem{Shi85} M.~Shimura, \emph{Excursions in a cone for two-dimensional Brownian motion}, J. Math. Kyoto Univ.
+\textbf{25} (1985), no.~3, 433--443; as cited in~\cite{MS19}.
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a}.
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, 2026, \url{https://doi.org/10.5281/zenodo.24150837}; source at
+\url{https://github.com/yspennstate/math-brain-public/tree/5427734deee9be643d6dfbdd5e7d4baeeefe4a4a/papers/math-brain-2026-10-24}.
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public/tree/46b935d26d5a2893f7790b60466387dd8da47ef5}.
+\end{thebibliography}
+
+\end{document}
